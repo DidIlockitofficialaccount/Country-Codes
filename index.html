@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex — ISO 3166-1 Country Codes</title>
+  <meta name="description" content="Type any two- or three-letter ISO 3166-1 code to identify a country. All 250 countries and territories, with flags, capitals, calling codes and more." />
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23201f1b'/%3E%3Cg fill='none' stroke='%23e8c25a' stroke-width='1.4'%3E%3Ccircle cx='16' cy='16' r='9'/%3E%3Cellipse cx='16' cy='16' rx='4' ry='9'/%3E%3Cline x1='7' y1='16' x2='25' y2='16'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Codex — home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="12" cy="12" r="9.2" />
+            <ellipse cx="12" cy="12" rx="4" ry="9.2" />
+            <line x1="2.8" y1="12" x2="21.2" y2="12" />
+            <line x1="12" y1="2.8" x2="12" y2="21.2" />
+          </svg>
+        </span>
+        <span class="brand__text">Codex</span>
+      </a>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.4v2.4M12 19.2v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.4M19.2 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+        </svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 14.2A8 8 0 1 1 9.8 4 6.4 6.4 0 0 0 20 14.2Z" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">ISO&nbsp;3166-1 · The country-code index</p>
+      <h1 class="title">Every country, <em>by its code.</em></h1>
+      <p class="lede">Enter a two- or three-letter code and find out exactly where in the world it points — all 250 countries and territories, no guesswork.</p>
+    </section>
+
+    <section class="finder" aria-label="Country code lookup">
+      <div class="seg" id="seg" role="radiogroup" aria-label="Code length">
+        <button class="seg__btn is-active" type="button" role="radio" aria-checked="true" data-mode="a2">
+          Two-letter <span class="seg__sub">Alpha-2</span>
+        </button>
+        <button class="seg__btn" type="button" role="radio" aria-checked="false" data-mode="a3">
+          Three-letter <span class="seg__sub">Alpha-3</span>
+        </button>
+        <span class="seg__pill" aria-hidden="true"></span>
+      </div>
+
+      <div class="field">
+        <label class="sr-only" for="codeInput">Country code</label>
+        <input
+          id="codeInput"
+          class="field__input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          autocorrect="off"
+          spellcheck="false"
+          placeholder="JP"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="suggest"
+          aria-autocomplete="list"
+          aria-label="Country code"
+        />
+        <span class="field__hint" id="fieldHint" aria-hidden="true">type a code</span>
+        <ul class="suggest" id="suggest" role="listbox" aria-label="Matching countries" hidden></ul>
+      </div>
+
+      <div class="examples" id="examples">
+        <span class="examples__lead">Try</span>
+        <button class="chip" type="button" data-code="JP">JP</button>
+        <button class="chip" type="button" data-code="US">US</button>
+        <button class="chip" type="button" data-code="BR">BR</button>
+        <button class="chip" type="button" data-code="KE">KE</button>
+        <button class="chip" type="button" data-code="IN">IN</button>
+        <button class="chip" type="button" data-code="NZ">NZ</button>
+        <button class="chip chip--ghost" type="button" id="randomBtn" aria-label="Show a random country">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7M21 16v5h-5M14 14l7 7M3 8V3h5M10 10 3 3" />
+          </svg>
+          Random
+        </button>
+      </div>
+    </section>
+
+    <section class="stage" id="stage" aria-live="polite" aria-atomic="true">
+      <noscript>
+        <div class="placeholder">
+          <h2>JavaScript required</h2>
+          <p>Codex looks codes up instantly in your browser. Please enable JavaScript to use it.</p>
+        </div>
+      </noscript>
+    </section>
+
+    <footer class="colophon">
+      <p>
+        <strong>Codex</strong> · <span id="count">250</span> countries &amp; territories.
+        Data follows the <span class="nowrap">ISO 3166-1</span> standard (alpha-2, alpha-3 &amp; numeric).
+      </p>
+      <p class="colophon__fine">Flags served as SVG from flagcdn. Built from the open <span class="nowrap">world-countries</span> dataset (ODbL&nbsp;1.0).</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
